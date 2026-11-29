@@ -53,8 +53,8 @@ header.site nav a:hover{color:var(--purple)}
 .hero .slides{position:absolute;inset:0;z-index:0}
 .hero .slides div{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .6s ease-in-out}
 .hero .slides div.on{opacity:1}
-.hero-slide{background-image:url(hero-main.jpg)}
-@media (max-width:700px){.hero-slide{background-image:url(hero-main-m.jpg)}}
+.hero .slides div.hero-slide{background-image:url(hero-main.jpg)}
+@media (max-width:700px){.hero .slides div.hero-slide{background-image:url(hero-main-m.jpg)}}
 .hero .topbar,.hero .strip,.hero .social{position:relative;z-index:2}
 .bubble{position:absolute;bottom:-70px;border-radius:50%;background:rgba(255,255,255,.10);z-index:1;animation:rise linear infinite}
 @keyframes rise{to{transform:translateY(-115vh)}}
