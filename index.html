@@ -17,6 +17,29 @@ h1,h2,h3{color:var(--ink);font-weight:700;line-height:1.6}
 img{max-width:100%;display:block}
 a{text-decoration:none;color:inherit}
 .container{max-width:1140px;margin:0 auto;padding:0 18px}
+
+/* works gallery */
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px 18px 8px;max-width:1100px;margin:0 auto}
+.wgrid figure{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px;margin:0;cursor:pointer;opacity:1;transform:none;transition:opacity .35s ease,transform .35s ease}
+.wgrid figure.hide{display:none}
+.wgrid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.wgrid figure:hover img{transform:scale(1.06)}
+.wgrid figcaption{position:absolute;inset-inline:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:13px;padding:18px 10px 8px}
+#wlbx{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;cursor:pointer}
+#wlbx.on{display:flex}
+#wlbx img{max-width:92vw;max-height:88vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+@media (max-width:700px){.wgrid{grid-template-columns:repeat(2,1fr);gap:8px;padding:14px 10px 4px}}
+/* floating WhatsApp */
+.wafloat{position:fixed;bottom:18px;left:18px;z-index:60;width:54px;height:54px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .25s ease}
+.wafloat:hover{transform:scale(1.1)}
+.wafloat svg{width:30px;height:30px;fill:#fff}
+/* why us */
+.whygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:8px 18px;max-width:1100px;margin:0 auto}
+.whygrid .wc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 14px;text-align:center}
+.whygrid .wc b{display:block;margin-bottom:6px;font-size:16px}
+.whygrid .wc p{margin:0;font-size:13.5px;color:#666}
+@media (max-width:700px){.whygrid{grid-template-columns:repeat(2,1fr)}}
+
 /* top banner */
 .banner{background:var(--black);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:6px 10px;letter-spacing:.5px}
 /* sticky header (headroom-style: slides away on scroll down, returns on scroll up) */
@@ -30,6 +53,8 @@ header.site nav a:hover{color:var(--purple)}
 .hero .slides{position:absolute;inset:0;z-index:0}
 .hero .slides div{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .6s ease-in-out}
 .hero .slides div.on{opacity:1}
+.hero-slide{background-image:url(hero-main.jpg)}
+@media (max-width:700px){.hero-slide{background-image:url(hero-main-m.jpg)}}
 .hero .topbar,.hero .strip,.hero .social{position:relative;z-index:2}
 .bubble{position:absolute;bottom:-70px;border-radius:50%;background:rgba(255,255,255,.10);z-index:1;animation:rise linear infinite}
 @keyframes rise{to{transform:translateY(-115vh)}}
@@ -150,13 +175,14 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
     <a href="#finish">التشطيبات</a>
     <a href="#me">كهرباء وسباكة</a>
     <a href="#wood">أثاث ومطابخ</a>
+    <a href="#works">أعمالنا</a>
     <a href="#lead">كلمنا</a>
   </nav>
 </header>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="slides"><div class="on" style="background-image:url(showroom-2.jpg)"></div><div style="background-image:url(showroom-1.jpg)"></div><div style="background-image:url(showroom-5.jpg)"></div><div style="background-image:url(zayed-bathtub.jpg)"></div></div>
+  <div class="slides"><div class="on hero-slide"></div></div>
   <div class="topbar">
     <div class="wordmark"><b>Archtera Design</b><span>أركتيرا ديزاين</span></div>
     <div class="icons">
@@ -183,7 +209,7 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
     <h1 data-key="intro_title">شركة تشطيبات وتصميم داخلي | تسليم على المفتاح</h1>
     <p data-key="intro_text">أركتيرا ديزاين شركة متخصصة في تشطيب الشقق والفلل والمحلات التجارية من أول المحارة لحد التسليم على المفتاح. بنشتغل بمخططات ولوحات تنفيذية واضحة، ومتابعة هندسية لكل مرحلة، وخامات متعاقد عليها بمواصفات مكتوبة، عشان تستلم شغل مظبوط من أول مرة من غير مفاجآت في التنفيذ أو التكلفة.</p>
     <div class="ovcard anim">
-      <figure><img src="showroom-4.jpg" alt="من أعمال أركتيرا ديزاين"></figure>
+      <figure><img src="svc-intro.jpg" alt="تصميم داخلي عصري" loading="lazy"></figure>
       <div class="card">
         <svg class="icn" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h2 data-key="ovcard_title">تشطيبات وتصميمات | شقق وفلل ومحلات</h2>
@@ -211,7 +237,7 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
           <h3><svg class="icn" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-key="services.0.title">تصميم داخلي وديكورات منزلية</span></h3>
           <p data-key="services.0.text">بنصمم الشقة أو الفيلا حسب احتياجك اليومي: توزيع الفراغات، الإضاءة، الألوان، واختيار الخامات والأثاث. التصميم بيتحول للوحات تنفيذية يشتغل بها فريق التنفيذ، فالنتيجة تطلع زي المتفق عليه بالظبط.</p>
         </div>
-        <figure><img src="zayed-wall.jpg" alt="تصميم داخلي من أعمالنا"></figure>
+        <figure><img src="svc-design-home.jpg" alt="تصميم داخلي منزلي" loading="lazy"></figure>
       </div>
     </div>
     <div class="pane" id="d2">
@@ -220,7 +246,7 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
           <h3><svg class="icn" viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14M4 21h16M9 21v-6h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-key="services.1.title">تصميمات مكاتب ومقرات تجارية</span></h3>
           <p data-key="services.1.text">تصميم وتجهيز المكاتب والمحلات والمعارض: توزيع عملي للمساحة، واجهات جذابة، وإضاءة تبرز المنتج، مع تنفيذ سريع يقلل فترة التوقف ويجهز المكان للتشغيل في أقرب وقت.</p>
         </div>
-        <figure><img src="showroom-3.jpg" alt="تشطيب محل تجاري من أعمالنا"></figure>
+        <figure><img src="svc-design-office.jpg" alt="تصميم مكاتب" loading="lazy"></figure>
       </div>
     </div>
   </div>
@@ -244,7 +270,7 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
           <h3><svg class="icn" viewBox="0 0 24 24"><path d="M4 20V8l6-4 6 4v12M8 20v-5h4v5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-key="services.2.title">محارة ودهانات</span></h3>
           <p data-key="services.2.text">أساس أي تشطيب شكله حلو هو حوائط مضبوطة. بنجهز الحوائط والزوايا صح، ونعالج أي عيوب قبل الدهان، وننفذ بأنواع دهانات متعاقد عليها بمواصفات واضحة — وده اللي بيفرق في الشكل النهائي وعمر الدهان.</p>
         </div>
-        <figure><img src="wip-room-1.jpg" alt="أعمال محارة وتجهيز"></figure>
+        <figure><img src="svc-finish-paint.jpg" alt="محارة ودهانات" loading="lazy"></figure>
       </div>
     </div>
     <div class="pane" id="f2">
@@ -253,7 +279,7 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
           <h3><svg class="icn" viewBox="0 0 24 24"><path d="M3 17h18M5 17v-4h4v4M10 17v-4h4v4M15 17v-4h4v4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-key="services.3.title">أرضيات وأسقف</span></h3>
           <p data-key="services.3.text">تركيب سيراميك وبورسلين ورخام وباركيه بميول مضبوطة وفواصل متساوية، وتنفيذ أسقف جبس بورد مستوية ومعلقة بإضاءة مخفية حسب التصميم، مع مراجعة استواء ومقاسات كل مرحلة.</p>
         </div>
-        <figure><img src="wip-floor.jpg" alt="أعمال أرضيات"></figure>
+        <figure><img src="svc-finish-floor.jpg" alt="أرضيات وأسقف" loading="lazy"></figure>
       </div>
     </div>
   </div>
@@ -277,7 +303,7 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
           <h3><svg class="icn" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-key="services.4.title">أعمال الكهرباء</span></h3>
           <p data-key="services.4.text">تأسيس وتمديدات ولوحات وتوزيع أحمال صح، وتركيب مفاتيح وإضاءة حسب التصميم. بنراعي أماكن الأجهزة والاستخدام الفعلي، فكل نقطة كهرباء تبقى في مكانها الصح.</p>
         </div>
-        <figure><img src="wip-room-2.jpg" alt="تأسيس كهرباء"></figure>
+        <figure><img src="svc-me-elec.jpg" alt="أعمال الكهرباء" loading="lazy"></figure>
       </div>
     </div>
     <div class="pane" id="m2">
@@ -286,7 +312,7 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
           <h3><svg class="icn" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-key="services.5.title">أعمال السباكة</span></h3>
           <p data-key="services.5.text">تغذية وصرف بخامات معتمدة، اختبار ضغط قبل التغطية، وتركيب أطقم الحمامات والمطابخ بدقة. الاختبار قبل القفل بيضمن إن مفيش تسريب يبوظ الشغل بعدين.</p>
         </div>
-        <figure><img src="wip-bath-1.jpg" alt="تأسيس سباكة"></figure>
+        <figure><img src="svc-me-plumb.jpg" alt="أعمال السباكة" loading="lazy"></figure>
       </div>
     </div>
   </div>
@@ -310,7 +336,7 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
           <h3><svg class="icn" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M4 11h16M4 11v7m16-7v7M4 15h16" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-key="services.6.title">تصنيع أثاث ومطابخ</span></h3>
           <p data-key="services.6.text">مطابخ ووحدات تفصيل على المقاس بخامات تتحمل الاستخدام، وتصميم يستغل كل مساحة. بنعرض الخامات والألوان قبل التنفيذ، فتعرف بالظبط اللي هيتسلم.</p>
         </div>
-        <figure><img src="showroom-2.jpg" alt="أثاث ومطابخ"></figure>
+        <figure><img src="svc-wood-kitchen.jpg" alt="تصنيع أثاث ومطابخ" loading="lazy"></figure>
       </div>
     </div>
     <div class="pane" id="w2">
@@ -319,7 +345,7 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
           <h3><svg class="icn" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM14 12h1" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-key="services.7.title">أبواب ودواليب</span></h3>
           <p data-key="services.7.text">توريد وتركيب أبواب وحلوق ودواليب حيطة بمقاسات مضبوطة وتشطيب نظيف، مع مراجعة الفتحات والمفصلات قبل التسليم.</p>
         </div>
-        <figure><img src="showroom-4.jpg" alt="أبواب ودواليب"></figure>
+        <figure><img src="svc-wood-doors.jpg" alt="أبواب ودواليب" loading="lazy"></figure>
       </div>
     </div>
   </div>
@@ -343,7 +369,7 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
           <h3><svg class="icn" viewBox="0 0 24 24"><path d="M4 13h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3zM6 13V6a2 2 0 0 1 4 0" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-key="services.8.title">تصميم وتشطيب حمامات</span></h3>
           <p data-key="services.8.text">الحمام من أكتر الأماكن اللي بتبان فيها جودة الشغل. بننفذ العزل والسيراميك والأطقم والإضاءة بترتيب صح وتفاصيل نظيفة، وبنراعي التهوية والميول والتخزين.</p>
         </div>
-        <figure><img src="zayed-bathtub.jpg" alt="حمام من أعمالنا"></figure>
+        <figure><img src="svc-bath-design.jpg" alt="تصميم وتشطيب حمامات" loading="lazy"></figure>
       </div>
     </div>
     <div class="pane" id="b2">
@@ -352,7 +378,7 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
           <h3><svg class="icn" viewBox="0 0 24 24"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8L12 3z" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-key="services.9.title">تفاصيل وتشطيبات</span></h3>
           <p data-key="services.9.text">بانيوهات وكبائن شاور، مرايات وإضاءة، إكسسوارات وخلاطات — التفاصيل الصغيرة هي اللي بتدي الإحساس النهائي بالفخامة، وبنركبها بدقة وضبط.</p>
         </div>
-        <figure><img src="zayed-bath-2.jpg" alt="تفاصيل حمام"></figure>
+        <figure><img src="svc-bath-details.jpg" alt="تفاصيل وتشطيبات" loading="lazy"></figure>
       </div>
     </div>
   </div>
@@ -376,7 +402,7 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
           <h3><svg class="icn" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M4 9h16v11H4zM9 20v-6h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-key="services.10.title">تجهيز محلات ومعارض</span></h3>
           <p data-key="services.10.text">تشطيب كامل للمحلات والمعارض: أرضيات ودهانات وإضاءة عرض ووحدات عرض تفصيل، مع التزام بجدول تسليم واضح عشان تفتح في ميعادك.</p>
         </div>
-        <figure><img src="showroom-5.jpg" alt="تجهيز معرض من أعمالنا"></figure>
+        <figure><img src="svc-comm-shops.jpg" alt="تجهيز محلات ومعارض" loading="lazy"></figure>
       </div>
     </div>
     <div class="pane" id="c2">
@@ -385,12 +411,43 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
           <h3><svg class="icn" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5l7-2 7 2v16M9 9h2m2 0h2M9 13h2m2 0h2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-key="services.11.title">واجهات</span></h3>
           <p data-key="services.11.text">تنفيذ واجهات محلات ومباني بخامات مناسبة للشكل والميزانية، مع تنسيق الإضاءة الخارجية واللافتات لتكمل الهوية البصرية للمكان.</p>
         </div>
-        <figure><img src="zayed-arch.jpg" alt="واجهة من أعمالنا"></figure>
+        <figure><img src="svc-comm-facades.jpg" alt="واجهات" loading="lazy"></figure>
       </div>
     </div>
   </div>
   <a class="pill" href="#lead">أعمال المحلات والواجهات</a>
 </section>
+
+
+<!-- WHY US -->
+<section class="sec" id="why">
+  <div class="band">
+    <h2>ليه أركتيرا ديزاين؟</h2>
+    <p>الفرق بين تشطيب يتقفل وتشطيب يتسلم صح هو النظام في كل مرحلة.</p>
+  </div>
+  <div class="whygrid anim">
+    <div class="wc"><b>إشراف هندسي</b><p>مهندس بيراجع كل مرحلة قبل اللي بعدها، مش بس في الآخر.</p></div>
+    <div class="wc"><b>مقايسة واضحة</b><p>التعاقد ببنود وأسعار مفصلة قبل ما نبدأ، مفيش مفاجآت.</p></div>
+    <div class="wc"><b>خامات متعاقد عليها</b><p>كل خامة بمواصفة مكتوبة، وتشوفها قبل التركيب.</p></div>
+    <div class="wc"><b>تسليم على المفتاح</b><p>مراجعة نهائية معاك بند ببند قبل الاستلام.</p></div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="sec" id="works">
+  <div class="band">
+    <h2>سابقة الأعمال</h2>
+    <p>نماذج من شغلنا الحقيقي: شقق وفلل، محلات ومعارض، ومراحل من التنفيذ.</p>
+  </div>
+  <div class="tabs" id="wtabs">
+    <button class="on" data-c="all">الكل</button>
+    <button data-c="flat">شقق وفلل</button>
+    <button data-c="shop">محلات ومعارض</button>
+    <button data-c="wip">مراحل التنفيذ</button>
+  </div>
+  <div class="wgrid anim" id="wgrid"></div>
+</section>
+<div id="wlbx"><img alt="صورة مكبرة"></div>
 
 <!-- STEPS -->
 <section class="steps">
@@ -445,6 +502,7 @@ footer{background:var(--char);color:#bbb;padding:54px 0 0;margin-top:20px}
       <a href="#finish">التشطيبات المعمارية</a>
       <a href="#me">كهرباء وسباكة</a>
       <a href="#wood">أثاث ومطابخ</a>
+    <a href="#works">أعمالنا</a>
       <a href="#bath">حمامات</a>
       <a href="#comm">محلات وواجهات</a>
       <a href="#lead">سيب بياناتك</a>
@@ -491,7 +549,7 @@ document.querySelectorAll('.anim').forEach(function(el){io.observe(el)});
 // count-up for any future stats band: <span data-count="15">0</span>
 var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,t=+el.dataset.count,st=performance.now();(function f(n){var p=Math.min(1,(n-st)/1400);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(st);cio.unobserve(el)}})},{threshold:.4});
 document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
-top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('top').onclick=function(){scrollTo({top:0,behavior:'smooth'})};
 // tabs
 document.querySelectorAll('.sec').forEach(function(sec){
   var btns=sec.querySelectorAll('.tabs button');
@@ -504,6 +562,32 @@ document.querySelectorAll('.sec').forEach(function(sec){
     };
   });
 });
+// works gallery (photos from site-data.json)
+var WG=[];
+function renderWorks(){
+  var g=document.getElementById('wgrid'); if(!g)return;
+  g.innerHTML='';
+  WG.forEach(function(w){
+    var f=document.createElement('figure'); f.dataset.c=w.cat;
+    var im=document.createElement('img'); im.src=w.src; im.alt=w.alt||''; im.loading='lazy';
+    var cap=document.createElement('figcaption'); cap.textContent=w.alt||'';
+    f.appendChild(im); f.appendChild(cap);
+    f.onclick=function(){var l=document.getElementById('wlbx'); l.querySelector('img').src=w.src; l.classList.add('on')};
+    g.appendChild(f);
+  });
+}
+document.getElementById('wlbx').onclick=function(){this.classList.remove('on')};
+document.querySelectorAll('#wtabs button').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('#wtabs button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var c=b.dataset.c;
+    document.querySelectorAll('#wgrid figure').forEach(function(f){
+      f.classList.toggle('hide', c!=='all' && f.dataset.c!==c);
+    });
+  };
+});
+
 // lead form (same Apps Script as the landing page)
 var EP="https://script.google.com/macros/s/AKfycbxEgzlMY0SIbvoPpzf0UDKuoh1jInLlYCZ1FcWGQm-do-IiK1SotX7vgbDzgp_Cd2UQ9Q/exec";
 var form=document.getElementById("f"),msg=document.getElementById("msg"),btn=form.querySelector("button");
@@ -532,10 +616,10 @@ fetch('site-data.json').then(function(r){return r.json()}).then(function(d){
   });
   if(d.phone_tel)document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.href='tel:'+d.phone_tel});
   if(d.whatsapp)document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){a.href='https://wa.me/'+d.whatsapp});
-  var sl=document.querySelectorAll('.slides>div');
-  (d.hero_photos||[]).forEach(function(p,i){if(sl[i])sl[i].style.backgroundImage='url('+p+')'});
+  WG=d.works||[]; renderWorks();
  }catch(e){}
 }).catch(function(){});
 </script>
+<a class="wafloat" href="https://wa.me/201067471306" aria-label="واتساب" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.4-.5c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4.2c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg></a>
 </body>
 </html>
