@@ -522,9 +522,8 @@ form.addEventListener("submit",function(e){
 });
 </script>
 
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <script>
-if(location.hash.match(/(invite_token|confirmation_token|recovery_token)=/))location.href='/admin/'+location.hash;
+if(location.hash.match(/(invite_token|confirmation_token|recovery_token)=/))location.href='admin/'+location.hash;
 fetch('site-data.json').then(function(r){return r.json()}).then(function(d){
  try{
   document.querySelectorAll('[data-key]').forEach(function(el){
